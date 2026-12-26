@@ -1,0 +1,11 @@
+# 所有爬虫：禁止访问 /api/ 下的所有接口
+User-agent: *
+Disallow: /api/
+
+# OpenAI GPT 训练爬虫：全站谢绝抓取，不用于模型训练
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic Claude 训练爬虫：全站谢绝抓取，不用于模型训练
+User-agent: ClaudeBot
+Disallow: /
