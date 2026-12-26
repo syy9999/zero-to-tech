@@ -20,6 +20,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
     allow_methods=["GET", "POST"],
+    allow_headers=["*"],
     allow_credentials=True,          # ← 新增：允许跨源请求带上 cookie
 )
 
@@ -30,6 +31,7 @@ def get_session_id(request: Request, response: Response) -> str:
         response.set_cookie(
             "session_id", sid,
             httponly=True, samesite="lax",
+            secure=True,                          # ← 新增：只在 HTTPS 上运送
             max_age=60 * 60 * 24 * 30,            # 记 30 天
         )
     return sid
