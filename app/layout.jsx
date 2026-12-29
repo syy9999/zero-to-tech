@@ -35,6 +35,15 @@ export default function RootLayout({ children }) {
         <div className="app-shell">
           <div className="page-shell">
             <main className="page-content">{children}</main>
+            <footer className="site-footer">
+              <a
+                href="https://beian.mps.gov.cn/#/query/webSearch?code=44142402000086"
+                rel="noreferrer"
+                target="_blank"
+              >
+                粤公网安备44142402000086号
+              </a>
+            </footer>
           </div>
         </div>
       </body>
